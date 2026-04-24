@@ -1,0 +1,76 @@
+:root {
+    --accent: #ff003c;
+    --gold: #e2b04a;
+    --bg: #050505;
+    --glass: rgba(255, 255, 255, 0.05);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: var(--bg);
+    color: #fff;
+    font-family: 'Outfit', sans-serif;
+    overflow-x: hidden;
+}
+
+/* Enter Screen */
+#enter-screen {
+    position: fixed; inset: 0; background: #000;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    z-index: 99999; cursor: pointer; transition: 0.5s ease-out;
+}
+#enter-screen h1 { font-family: 'Syncopate', sans-serif; color: var(--accent); animation: pulse 1s infinite alternate; }
+
+/* Typography */
+.logo { font-family: 'Syncopate', sans-serif; font-size: 1.5rem; color: var(--gold); letter-spacing: 2px; }
+.horror-font { font-family: 'Nosifer', cursive; color: var(--accent); font-size: 2rem; margin-bottom: 10px; }
+
+/* Nav & Buttons */
+nav { display: flex; justify-content: space-between; padding: 20px 40px; position: fixed; width: 100%; top: 0; z-index: 100; background: rgba(0,0,0,0.8); backdrop-filter: blur(10px); }
+.dev-toggle-btn { background: var(--accent); color: white; border: none; padding: 10px 20px; font-weight: bold; border-radius: 5px; cursor: pointer; }
+
+/* Hero Section */
+.hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; }
+.floating-gif { width: 150px; border-radius: 20px; animation: float 3s ease-in-out infinite; margin-bottom: 20px; box-shadow: 0 0 20px var(--accent); }
+.main-title { font-family: 'Syncopate', sans-serif; font-size: clamp(3rem, 8vw, 6rem); font-weight: 900; line-height: 1; }
+.main-title span { color: transparent; -webkit-text-stroke: 2px var(--gold); }
+.client-socials a { color: white; margin: 0 10px; text-decoration: none; font-size: 1.2rem; font-weight: bold; }
+
+/* Pages Grid */
+.magic-area { padding: 100px 20px; text-align: center; }
+.unlock-btn { padding: 15px 40px; font-family: 'Syncopate', sans-serif; font-size: 1.2rem; background: #fff; color: #000; border: none; border-radius: 50px; cursor: pointer; transition: 0.3s; margin: 30px 0; }
+.unlock-btn:hover { background: var(--accent); color: white; box-shadow: 0 0 30px var(--accent); transform: scale(1.1); }
+
+.pages-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; max-width: 1200px; margin: 0 auto; }
+.page-card { background: var(--glass); padding: 30px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: 0.4s; position: relative; overflow: hidden; }
+.page-card:hover { transform: translateY(-10px); border-color: var(--accent); box-shadow: 0 10px 30px rgba(255,0,60,0.3); }
+.card-emoji { font-size: 3rem; margin-bottom: 15px; }
+
+/* Modals (Developer & Page Viewer) */
+.modal, .page-viewer-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.9); display: none; justify-content: center; align-items: center; z-index: 2000; opacity: 0; }
+.modal.active, .page-viewer-modal.active { display: flex; animation: fadeIn 0.5s forwards; }
+
+.glass-card { background: var(--glass); padding: 40px; border-radius: 20px; text-align: center; max-width: 400px; border: 1px solid var(--gold); backdrop-filter: blur(20px); transform: scale(0.8); animation: popUp 0.5s forwards; }
+.dev-gif { width: 100px; border-radius: 50%; margin-bottom: 15px; border: 2px solid var(--gold); }
+.dev-name-stylish { font-family: 'Syncopate', sans-serif; color: var(--gold); margin-bottom: 15px; }
+.dev-box { display: block; margin: 10px 0; padding: 12px; background: rgba(255,255,255,0.1); color: white; text-decoration: none; border-radius: 10px; transition: 0.3s; }
+.dev-box:hover { background: var(--gold); color: black; }
+.close-btn, .close-viewer { position: absolute; top: 20px; right: 20px; cursor: pointer; background: var(--accent); border: none; color: white; padding: 10px 20px; border-radius: 5px; font-weight: bold; }
+
+/* Viewer Content */
+.viewer-content { text-align: center; color: white; transform: scale(0.5); animation: popUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
+.viewer-emoji { font-size: 6rem; animation: bounce 2s infinite; }
+.viewer-content h1 { font-family: 'Syncopate', sans-serif; font-size: 3rem; color: var(--gold); margin: 20px 0; }
+.viewer-gif { width: 300px; max-width: 90%; border-radius: 20px; margin-top: 20px; box-shadow: 0 0 40px var(--accent); }
+
+/* Shayari Banner */
+.shayari-banner { position: fixed; bottom: 0; width: 100%; background: var(--accent); color: white; padding: 15px; text-align: center; font-weight: bold; font-size: 1.2rem; z-index: 100; }
+
+/* Animations */
+@keyframes pulse { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+@keyframes fadeIn { to { opacity: 1; } }
+@keyframes popUp { to { transform: scale(1); } }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+.hidden { display: none !important; }

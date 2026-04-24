@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khalid x Xtylish Reyan | The Elite Vault</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Outfit:wght@300;600;900&family=Nosifer&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="enter-screen" onclick="startExperience()">
+        <h1>CLICK TO ENTER</h1>
+        <p>Turn up the volume 🔊</p>
+    </div>
+
+    <audio id="bg-sound" loop>
+        <source src="https://www.soundjay.com/human/sounds/ghost-breath-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="cursor"></div>
+
+    <main id="main-content" class="hidden">
+        <nav>
+            <div class="logo">𝖝𝖙𝖞𝖑𝖎𝖘𝖍 𝖗𝖊𝖞𝖆𝖓</div>
+            <button onclick="toggleDev()" class="dev-toggle-btn">🔥 Dev Mode</button>
+        </nav>
+
+        <section class="hero">
+            <img src="https://media.giphy.com/media/LmNwrBhejkK9EFP504/giphy.gif" alt="Cool Hacker GIF" class="floating-gif">
+            <h2 class="client-name">KHALID (Age 17)</h2>
+            <h1 class="main-title">BIHAR <span>POWER</span> 🚜</h1>
+            <p class="sub-text">"Indian Boy. Attitude High. Code Clean." 💯</p>
+            
+            <div class="client-socials">
+                <a href="https://www.instagram.com/md_khalid_786k?igsh=MmRqamQwamVhcW1v" target="_blank">📸 Insta</a> | 
+                <a href="https://wa.me/919508700750" target="_blank">💬 WA</a>
+            </div>
+        </section>
+
+        <section class="magic-area">
+            <div class="section-header">
+                <h2 class="horror-font">☠️ The Secret Vault ☠️</h2>
+                <p>Click below to unleash the madness</p>
+            </div>
+            
+            <div class="center-btn">
+                <button class="unlock-btn" onclick="generatePages()">🚀 UNLOCK 50+ PAGES 🚀</button>
+            </div>
+
+            <div id="pages-container" class="pages-grid">
+                </div>
+        </section>
+
+        <div class="shayari-banner">
+            <span id="dynamic-shayari">Loading Attitude... 🔥</span>
+        </div>
+    </main>
+
+    <div id="dev-modal" class="modal">
+        <div class="modal-content glass-card">
+            <span class="close-btn" onclick="toggleDev()">❌</span>
+            <img src="https://media.giphy.com/media/hrRJ41Ry2Gg4kK2k0V/giphy.gif" alt="Dev GIF" class="dev-gif">
+            <h2 class="dev-name-stylish">𝖝𝖙𝖞𝖑𝖎𝖘𝖍 𝖗𝖊𝖞𝖆𝖓</h2>
+            <p class="dev-quote">"Aukat ki baat mat kar pagle, mera code bina error ke run hota hai." 😎</p>
+            <div class="dev-links">
+                <a href="https://instagram.com/xtylish_reyan_000" class="dev-box">📸 Instagram</a>
+                <a href="https://t.me/FutureAifounder" class="dev-box">✈️ Telegram</a>
+                <a href="https://wa.me/918002432270" class="dev-box">💬 WhatsApp</a>
+            </div>
+        </div>
+    </div>
+
+    <div id="page-viewer" class="page-viewer-modal">
+        <div class="viewer-content">
+            <button class="close-viewer" onclick="closeViewer()">Go Back 🔙</button>
+            <h1 id="viewer-title">Title</h1>
+            <div id="viewer-emoji" class="viewer-emoji">🤩</div>
+            <p id="viewer-desc">Description</p>
+            <img id="viewer-gif" src="" alt="Page GIF" class="viewer-gif">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
